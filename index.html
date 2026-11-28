@@ -115,7 +115,6 @@
       align-items: center;
     }
     .gran-dia p { margin-top: 24px; max-width: 440px; }
-    .gran-dia .direccion { margin-top: 10px; font-weight: 700; }
     .gran-dia .botones { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
     .gran-dia img { max-width: 400px; width: 100%; margin: 0 auto; }
 
@@ -292,32 +291,33 @@
       cursor: pointer; perspective: 1200px; border: 0; background: none;
     }
     .sobre > span { position: absolute; display: block; }
-    .sobre .fondo { inset: 0; background: var(--azul-oscuro); border-radius: 8px; box-shadow: 0 18px 36px rgba(54,107,170,.28); }
+    .sobre .fondo { inset: 2px; background: var(--azul-oscuro); border-radius: 12px; box-shadow: 0 18px 36px rgba(54,107,170,.28); }
     .sobre .carta {
       left: 5%; right: 5%; top: 6%; bottom: 6%; z-index: 1;
-      background: var(--rosa); border-radius: 6px; padding: 6%;
+      border-radius: 6px; padding: 6%;
+      background: var(--rosa);
       display: flex; align-items: center; justify-content: center;
       transition: transform .9s cubic-bezier(.2,.8,.2,1) .55s;
     }
     .sobre .carta img { max-height: 100%; }
     .sobre .bolsillo {
-      inset: 0; z-index: 2; background: var(--azul); border-radius: 8px;
+      inset: 0; z-index: 2; background: var(--azul); border-radius: 14px;
       clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%);
     }
     .sobre .solapa {
       left: 0; right: 0; top: 0; height: 60%; z-index: 3;
       background: #4478B5; clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-radius: 14px 14px 0 0;
       transform-origin: top center;
       transition: transform .6s ease, z-index 0s .3s;
     }
     .sobre .sello {
       left: 50%; top: 58%; z-index: 4;
-      width: 74px; height: 74px; margin: -37px 0 0 -37px; border-radius: 50%;
-      background: var(--rosa); color: var(--azul);
-      font-family: var(--script); font-size: 2rem; line-height: 74px; letter-spacing: 0;
-      box-shadow: 0 0 0 4px rgba(248,225,230,.45);
+      width: 27%; aspect-ratio: 1; translate: -50% -50%;
+      filter: drop-shadow(0 3px 6px rgba(30,50,90,.3));
       transition: opacity .3s, transform .3s;
     }
+    .sobre .sello svg { width: 100%; height: 100%; display: block; }
     .sobre:hover .sello { transform: scale(1.06); }
     .intro.abierta .solapa { transform: rotateX(180deg); z-index: 0; }
     .intro.abierta .sello { opacity: 0; }
@@ -336,6 +336,27 @@
     .resumen li { border: 1.5px solid rgba(248,225,230,.45); border-radius: 16px; padding: 14px 18px; }
     .resumen li strong { display: block; font-size: 1.35rem; }
     .ya-respondio { border: 1.5px dashed rgba(248,225,230,.6); border-radius: 16px; padding: 14px 18px; text-align: center; }
+
+    /* ================= MÚSICA ================= */
+    .musica-btn {
+      position: fixed; right: 16px; bottom: 16px; z-index: 60;
+      width: 54px; height: 54px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--rosa); color: var(--azul);
+      border: 1.5px solid var(--azul); cursor: pointer;
+      box-shadow: 0 8px 20px rgba(42,86,137,.3);
+      opacity: 0; pointer-events: none; transition: opacity .6s, transform .2s;
+    }
+    .musica-btn.visible { opacity: 1; pointer-events: auto; }
+    .musica-btn:active { transform: scale(.93); }
+    .musica-btn svg { width: 26px; height: 26px; }
+    .musica-btn .barras { display: none; }
+    .musica-btn.sonando .nota { display: none; }
+    .musica-btn.sonando .barras { display: block; }
+    .barras rect { transform-origin: 50% 100%; animation: ecualizador 1s ease-in-out infinite; }
+    .barras rect:nth-child(2) { animation-delay: -.35s; }
+    .barras rect:nth-child(3) { animation-delay: -.7s; }
+    @keyframes ecualizador { 0%, 100% { transform: scaleY(.35); } 50% { transform: scaleY(1); } }
 
     @media (prefers-reduced-motion: reduce) {
       .sobre *, .intro, .aparece { transition: none !important; animation: none !important; }
@@ -440,12 +461,32 @@
       <span class="carta"><img src="portada-nombres.png" alt=""></span>
       <span class="bolsillo"></span>
       <span class="solapa"></span>
-      <span class="sello">S&amp;V</span>
+      <span class="sello"><svg class="lacre" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs><filter id="amano"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="6"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter></defs>
+  <g filter="url(#amano)" stroke="#366BAA" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M188.4,100.0 L189.1,102.8 L189.4,105.6 L189.2,108.4 L188.7,111.2 L187.9,113.9 L186.8,116.6 L185.5,119.1 L184.2,121.6 L182.9,124.1 L181.6,126.5 L180.3,128.9 L179.1,131.3 L177.8,133.7 L176.5,136.0 L175.2,138.3 L173.7,140.5 L172.2,142.7 L170.7,144.9 L169.1,147.0 L167.6,149.1 L166.1,151.3 L164.7,153.5 L163.4,155.9 L162.2,158.4 L161.0,161.0 L159.7,163.6 L158.3,166.2 L156.8,168.7 L155.0,171.0 L153.0,173.0 L150.7,174.6 L148.1,175.8 L145.4,176.7 L142.4,177.2 L139.4,177.4 L136.4,177.4 L133.5,177.4 L130.7,177.5 L128.0,177.7 L125.4,178.1 L122.9,178.8 L120.5,179.8 L118.1,180.9 L115.7,182.1 L113.2,183.4 L110.7,184.6 L108.1,185.7 L105.4,186.6 L102.7,187.2 L100.0,187.6 L97.2,187.7 L94.5,187.7 L91.7,187.6 L89.0,187.3 L86.2,186.9 L83.5,186.5 L80.8,185.9 L78.1,185.2 L75.5,184.3 L73.0,183.2 L70.5,181.8 L68.2,180.3 L66.0,178.5 L64.0,176.6 L62.0,174.6 L60.0,172.7 L58.1,170.9 L56.1,169.2 L53.9,167.8 L51.6,166.6 L49.1,165.7 L46.4,164.8 L43.6,164.0 L40.7,163.1 L37.9,162.1 L35.2,160.9 L32.7,159.3 L30.6,157.4 L28.8,155.3 L27.3,152.8 L26.2,150.2 L25.4,147.4 L24.8,144.5 L24.3,141.6 L23.8,138.8 L23.3,136.1 L22.7,133.4 L22.0,130.9 L21.3,128.4 L20.4,125.9 L19.6,123.4 L18.7,120.9 L18.0,118.3 L17.3,115.8 L16.6,113.2 L16.1,110.6 L15.6,108.0 L15.1,105.3 L14.5,102.7 L13.9,100.0 L13.3,97.3 L12.7,94.5 L12.2,91.7 L11.8,88.9 L11.7,86.0 L11.9,83.2 L12.5,80.4 L13.5,77.8 L14.9,75.3 L16.6,72.9 L18.6,70.7 L20.8,68.6 L22.9,66.6 L24.9,64.7 L26.8,62.7 L28.4,60.6 L29.7,58.4 L30.7,56.0 L31.6,53.5 L32.3,50.8 L33.1,48.1 L33.9,45.3 L34.9,42.6 L36.1,40.0 L37.6,37.6 L39.3,35.4 L41.3,33.4 L43.4,31.6 L45.8,30.1 L48.2,28.7 L50.6,27.4 L53.1,26.1 L55.6,25.0 L58.1,23.9 L60.7,22.8 L63.3,21.9 L65.9,21.2 L68.5,20.5 L71.2,20.1 L73.9,19.7 L76.6,19.5 L79.3,19.4 L81.9,19.1 L84.5,18.8 L87.1,18.3 L89.6,17.6 L92.1,16.7 L94.7,15.6 L97.3,14.3 L100.0,13.1 L102.8,11.9 L105.6,11.0 L108.5,10.5 L111.3,10.4 L114.1,10.7 L116.9,11.6 L119.5,12.9 L122.0,14.5 L124.3,16.3 L126.6,18.2 L128.7,20.1 L130.9,22.0 L133.1,23.6 L135.3,25.0 L137.6,26.3 L139.9,27.3 L142.4,28.3 L144.9,29.3 L147.4,30.3 L149.8,31.4 L152.3,32.6 L154.6,34.0 L156.9,35.5 L159.1,37.1 L161.3,38.7 L163.4,40.5 L165.5,42.2 L167.6,44.1 L169.7,46.0 L171.6,48.0 L173.5,50.1 L175.1,52.3 L176.5,54.8 L177.6,57.4 L178.3,60.1 L178.8,62.9 L179.0,65.8 L179.0,68.7 L178.9,71.6 L178.8,74.4 L178.8,77.1 L179.1,79.7 L179.7,82.2 L180.6,84.6 L181.8,87.1 L183.1,89.5 L184.6,92.0 L186.1,94.6 L187.4,97.3Z" fill="#F8E1E6" stroke-width="2.6"/>
+    <circle cx="100" cy="100" r="73" fill="none" stroke-width="2.4" stroke-dasharray="0 7.5"/>
+    <circle cx="100" cy="100" r="64" fill="none" stroke-width="1.6"/>
+    <path d="M94,143 Q74,144 62,128 M82.7,142.1 C81.1,146.7 76.7,147.8 73.8,146.6 C74.5,143.6 78.1,140.6 82.7,142.1Z M82.7,142.1 C77.9,141.3 76.0,137.1 76.7,134.1 C79.8,134.2 83.3,137.2 82.7,142.1Z M72.3,137.7 C69.3,141.5 64.7,141.1 62.4,139.0 C64.0,136.4 68.4,134.8 72.3,137.7Z M72.3,137.7 C68.0,135.4 67.6,130.8 69.2,128.2 C72.1,129.4 74.5,133.3 72.3,137.7Z M63.2,129.6 C59.1,132.2 54.9,130.4 53.4,127.7 C55.8,125.7 60.4,125.6 63.2,129.6Z M63.2,129.6 C59.9,126.0 60.9,121.5 63.3,119.6 C65.7,121.6 66.7,126.1 63.2,129.6Z M106,143 Q126,144 138,128 M117.3,142.1 C116.7,137.2 120.2,134.2 123.3,134.1 C124.0,137.1 122.1,141.3 117.3,142.1Z M117.3,142.1 C121.9,140.6 125.5,143.6 126.2,146.6 C123.3,147.8 118.9,146.7 117.3,142.1Z M127.7,137.7 C125.5,133.3 127.9,129.4 130.8,128.2 C132.4,130.8 132.0,135.4 127.7,137.7Z M127.7,137.7 C131.6,134.8 136.0,136.4 137.6,139.0 C135.3,141.1 130.7,141.5 127.7,137.7Z M136.8,129.6 C133.3,126.1 134.3,121.6 136.7,119.6 C139.1,121.5 140.1,126.0 136.8,129.6Z M136.8,129.6 C139.6,125.6 144.2,125.7 146.6,127.7 C145.1,130.4 140.9,132.2 136.8,129.6Z" fill="#366BAA" fill-opacity=".08" stroke-width="1.5"/>
+  </g>
+  <text x="95.2" y="108" fill="#366BAA" font-family="Allura, cursive" font-size="48" text-anchor="middle">S&amp;V</text>
+</svg></span>
     </button>
     <div class="toca">Toca el sobre para abrir</div>
   </div>
 
   <div class="estallido" id="estallido" aria-hidden="true"></div>
+
+  <!-- Música: suena al abrir el sobre -->
+  <audio id="musica" src="musica.mp3" loop preload="auto"></audio>
+  <button class="musica-btn" id="btn-musica" type="button" aria-label="Poner música">
+    <svg class="nota" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>
+    </svg>
+    <svg class="barras" viewBox="0 0 24 24" fill="currentColor">
+      <rect x="4" y="5" width="3.2" height="15" rx="1.6"/><rect x="10.4" y="5" width="3.2" height="15" rx="1.6"/><rect x="16.8" y="5" width="3.2" height="15" rx="1.6"/>
+    </svg>
+  </button>
 
 
   <!-- ================= PORTADA ================= -->
@@ -469,7 +510,6 @@
         <h2 class="titulo">¡Un gran día!</h2>
         <p>Queremos unir nuestras vidas y corazones en este día tan especial con todos ustedes. Para celebrar esta hermosa historia de amor que floreció en 2018, nos encontraremos en la
           <a href="https://www.google.com/maps?cid=8944861546286346420" target="_blank" rel="noopener">Parcela Santa Sara</a> en Lampa.</p>
-        <p class="direccion">Ecuador 1071, Chacabuco (Batuco), Lampa</p>
         <div class="botones">
           <a class="boton" href="https://www.google.com/maps?cid=8944861546286346420" target="_blank" rel="noopener">Google Maps</a>
           <a class="boton" href="https://waze.com/ul?ll=-33.2227778,-70.8061944&amp;navigate=yes" target="_blank" rel="noopener">Waze</a>
@@ -528,13 +568,13 @@
           <div class="dibujo"><img src="icono-cena.png" alt=""></div>
           <p class="hora">19:00</p>
           <h3>Cena</h3>
-          <p>Pasamos al salón para compartir una cena relajada, todos juntos, bajo un techo de luces.</p>
+          <p>Pasamos al salón para compartir, todos juntos y sin formalidades, una cena relajada de pizzas bajo un techo de luces.</p>
         </div>
         <div class="hito">
           <div class="dibujo"><img src="icono-baile.png" alt="" style="max-height:80px"></div>
           <p class="hora">21:00</p>
           <h3>Fiesta y barra libre</h3>
-          <p>Música, tragos (¡también sin alcohol!) y mucho baile “bajo las estrellas” hasta aproximadamente las 2:00 am.</p>
+          <p>Música, tragos (¡también sin alcohol!) y mucho baile “bajo las estrellas” hasta aproximadamente la 1:00 am.</p>
         </div>
       </div>
     </div>
@@ -645,7 +685,7 @@
     // =====================================================================
     const URL_APPS_SCRIPT = 'https://script.google.com/macros/s/AKfycby9-kPp-MyOg9FZyzfekTJJCGHQgqob_RGgo2X71bzijuqITF_rvW4sTKdZaBvhdRQh5w/exec';
     const FECHA_MATRIMONIO = new Date('2027-04-24T15:00:00-04:00');   // en abril Chile ya está en horario de invierno
-    const FIN_FIESTA       = new Date('2027-04-25T02:00:00-04:00');   // solo para el calendario
+    const FIN_FIESTA       = new Date('2027-04-25T01:00:00-04:00');   // solo para el calendario
     const CIERRE_RSVP      = new Date('2027-02-12T23:59:59-03:00');
 
     // ---------- Link personalizado ----------
@@ -814,7 +854,7 @@
     const aUTC = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
     const EVENTO = {
       titulo: 'Matrimonio Sebastián y Vanessa',
-      lugar: 'Parcela Santa Sara, Ecuador 1071, Chacabuco, Lampa',
+      lugar: 'Parcela Santa Sara, Batuco, Lampa',
       detalle: 'Te esperamos a las 15:00. Invitación: ' + location.origin + location.pathname
     };
     document.getElementById('cal-google').href =
@@ -905,13 +945,54 @@
       }
     }
 
+    // ---------- Música ----------
+    const musica = document.getElementById('musica');
+    const btnMusica = document.getElementById('btn-musica');
+    const VOLUMEN = 0.6;
+    let fundidoId;
+    function fundir(destino, ms, alTerminar) {
+      clearInterval(fundidoId);
+      const pasos = 25, inicio = musica.volume, delta = (destino - inicio) / pasos;
+      let n = 0;
+      fundidoId = setInterval(() => {
+        n++;
+        musica.volume = Math.min(1, Math.max(0, inicio + delta * n));
+        if (n >= pasos) { clearInterval(fundidoId); if (alTerminar) alTerminar(); }
+      }, ms / pasos);
+    }
+    function marcarMusica(sonando) {
+      btnMusica.classList.toggle('sonando', sonando);
+      btnMusica.setAttribute('aria-label', sonando ? 'Pausar música' : 'Poner música');
+    }
+    function tocarMusica(conFundido) {
+      try { musica.volume = conFundido ? 0 : VOLUMEN; } catch (e) {}
+      const intento = musica.play();
+      if (intento) intento.then(() => {
+        marcarMusica(true);
+        if (conFundido) fundir(VOLUMEN, 2500);
+      }).catch(() => marcarMusica(false));
+    }
+    function pausarMusica() {
+      fundir(0, 500, () => musica.pause());
+      marcarMusica(false);
+    }
+    btnMusica.addEventListener('click', () => musica.paused ? tocarMusica(false) : pausarMusica());
+    // Si cambian de pestaña o bloquean el celular, se pausa y luego retoma
+    let pausadaPorOcultar = false;
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && !musica.paused) { musica.pause(); pausadaPorOcultar = true; }
+      else if (!document.hidden && pausadaPorOcultar) { pausadaPorOcultar = false; musica.play().catch(() => marcarMusica(false)); }
+    });
+
     function cerrarIntro() {
       document.body.classList.remove('con-intro');
       intro.classList.add('fuera');
+      btnMusica.classList.add('visible');
     }
     document.getElementById('sobre').addEventListener('click', () => {
       if (intro.classList.contains('abierta')) return;
       intro.classList.add('abierta');
+      tocarMusica(true);
       setTimeout(estallarFlores, rapido ? 0 : 450);
       setTimeout(cerrarIntro, rapido ? 0 : 2100);
     });
